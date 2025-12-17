@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HG Bites Admin - Khuyến mãi</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #f4f6f8;
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 230px;
+  background: #0D3B66;
+  height: 100vh;
+  padding-top: 20px;
+  color: #fff;
+  position: fixed;
+}
+.sidebar h2 { text-align: center; margin-bottom: 30px; }
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  color: #fff;
+  text-decoration: none;
+}
+.sidebar a:hover {
+  background: #F4D35E;
+  color: #111;
+}
+
+/* CONTENT */
+.content {
+  margin-left: 230px;
+  padding: 20px;
+  width: calc(100% - 230px);
+}
+#searchInput {
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  background: #fff;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+th {
+  background: #0D3B66;
+  color: #fff;
+  padding: 12px;
+}
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+tr:hover td {
+  background: #F4D35E;
+}
+
+/* BUTTON */
+button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.add-btn { background: #06D6A0; color: #fff; }
+.edit-btn { background: #FFD166; }
+.delete-btn { background: #EF476F; color: #fff; }
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+}
+.modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>HG Admin</h2>
+  <a href="admin.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
+  <a href="sanpham.html"><i class="fa-solid fa-burger"></i> Sản phẩm</a>
+  <a href="danhmuc.html"><i class="fa-solid fa-list"></i> Danh mục</a>
+  <a href="khuyenmai.html" style="background:#F4D35E;color:#111">
+    <i class="fa-solid fa-gift"></i> Khuyến mãi
+  </a>
+  <a href="donhang.html"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+</div>
+
+<div class="content">
+<h1>Quản lý khuyến mãi</h1>
+
+<button class="add-btn" onclick="openModal('add')">Thêm khuyến mãi</button>
+<input type="text" id="searchInput" placeholder="Tìm khuyến mãi...">
+
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Tiêu đề</th>
+  <th>Mô tả</th>
+  <th>Hình ảnh</th>
+  <th>Hành động</th>
+</tr>
+</thead>
+<tbody id="kmTable"></tbody>
+</table>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Thêm khuyến mãi</h3>
+
+    <input type="hidden" id="kmId">
+    <input type="text" id="kmTitle" placeholder="Tiêu đề">
+    <input type="text" id="kmDesc" placeholder="Mô tả">
+    <input type="file" id="kmImgFile" accept="image/*">
+
+    <button class="add-btn" id="saveBtn">Lưu</button>
+    <button onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<script>
+let PROMOS = [];
+const modal = document.getElementById("modal");
+const kmTable = document.getElementById("kmTable");
+
+/* LOAD DATA */
+async function loadData(){
+  const res = await fetch("khuyenmai.php");
+  const data = await res.json();
+  if(data.success){
+    PROMOS = data.promos;
+    renderTable(PROMOS);
+  }
+}
+
+/* RENDER */
+function renderTable(list){
+  kmTable.innerHTML = list.map(k => `
+    <tr>
+      <td>${k.Ma}</td>
+      <td>${k.TieuDe}</td>
+      <td>${k.MoTa}</td>
+      <td><img src="${k.HinhAnh}" width="60"></td>
+      <td>
+        <button class="edit-btn" onclick="openModal('edit',${k.Ma})">Sửa</button>
+        <button class="delete-btn" onclick="deleteKM(${k.Ma})">Xóa</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+/* SEARCH */
+searchInput.oninput = e => {
+  const q = e.target.value.toLowerCase();
+  renderTable(PROMOS.filter(k => k.TieuDe.toLowerCase().includes(q)));
+};
+
+/* MODAL */
+function openModal(type,id=null){
+  modal.style.display="flex";
+  kmImgFile.value="";
+
+  if(type==='add'){
+    modalTitle.textContent="Thêm khuyến mãi";
+    kmId.value="";
+    kmTitle.value="";
+    kmDesc.value="";
+  }else{
+    modalTitle.textContent="Sửa khuyến mãi";
+    const k = PROMOS.find(x=>x.Ma==id);
+    if(k){
+      kmId.value=k.Ma;
+      kmTitle.value=k.TieuDe;
+      kmDesc.value=k.MoTa;
+    }
+  }
+}
+
+function closeModal(){
+  modal.style.display="none";
+}
+
+/* SAVE */
+saveBtn.onclick = async ()=>{
+  const fd = new FormData();
+  fd.append("Ma", kmId.value);
+  fd.append("TieuDe", kmTitle.value);
+  fd.append("MoTa", kmDesc.value);
+
+  if(kmImgFile.files.length>0){
+    fd.append("HinhAnh", kmImgFile.files[0]);
+  }
+
+  const res = await fetch("themkhuyenmai.php",{method:"POST",body:fd});
+  const data = await res.json();
+  if(data.success){
+    closeModal();
+    loadData();
+  }else alert("Lỗi lưu");
+};
+
+/* DELETE */
+async function deleteKM(id){
+  if(!confirm("Xóa khuyến mãi?")) return;
+  const res = await fetch("xoakhuyenmai.php?Ma="+id);
+  const data = await res.json();
+  if(data.success) loadData();
+}
+
+loadData();
+</script>
+
+</body>
+</html>

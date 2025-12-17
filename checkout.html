@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanh Toán - HG Bites</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,sans-serif;background:#F5E8D8;color:#4a3424}
+header{background:#A97458;padding:20px 50px;display:flex;justify-content:space-between;align-items:center}
+.checkout-container{display:flex;gap:30px;padding:40px 50px}
+.left,.right{background:#fff;padding:25px;border-radius:15px;width:48%}
+h2{margin-top:0;color:#8B5E3C}
+label{font-weight:600}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 18px;border-radius:10px;border:1px solid #ccc}
+textarea{resize:none;height:90px}
+.product{display:flex;gap:15px;margin-bottom:15px;background:#f7ece2;padding:12px;border-radius:10px}
+.product img{width:80px;height:80px;border-radius:10px}
+.total-box{background:#fff5eb;padding:20px;border-radius:12px}
+.btn-order{width:100%;padding:14px;font-size:18px;border:none;border-radius:12px;background:#A97458;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:900px){.checkout-container{flex-direction:column}.left,.right{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>HG Bites</h1>
+  <div style="color:#fff;font-size:18px">Thanh Toán</div>
+</header>
+
+<div class="checkout-container">
+
+<div class="left">
+<h2>Thông tin giao hàng</h2>
+<form id="checkoutForm">
+<label>Họ và tên</label>
+<input type="text" id="fullname" placeholder="Nhập họ tên" required>
+
+<label>Số điện thoại</label>
+<input type="text" id="phone" placeholder="Nhập số điện thoại" required>
+
+<label>Tỉnh/Thành phố</label>
+<select id="province" required>
+  <option value="">Chọn Tỉnh/Thành phố</option>
+  <option value="Hà Nội">Hà Nội</option>
+  <option value="TP.HCM">TP.HCM</option>
+</select>
+
+<label>Phường/Xã</label>
+<select id="ward" required>
+  <option value="">Chọn Phường/Xã</option>
+</select>
+
+<label>Địa chỉ chi tiết</label>
+<input type="text" id="detailAddress" placeholder="Số nhà, đường..." required>
+
+
+  <label>Hình thức mua</label>
+<select id="orderType">
+  <option value="Tại chỗ">Tại chỗ</option>
+  <option value="Giao hàng">Giao hàng</option>
+</select>
+
+</select>
+
+<label>Phương thức thanh toán</label>
+<select id="payment">
+  <option value="Tiền mặt">Tiền mặt</option>
+  <option value="Chuyển khoản">Chuyển khoản</option>
+</select>
+
+<label>Ghi chú</label>
+<textarea id="note"></textarea>
+
+<button type="submit" class="btn-order">Đặt hàng</button>
+</form>
+</div>
+
+<div class="right">
+<h2>Đơn hàng</h2>
+<div id="cartItems"></div>
+<div class="total-box" id="totalBox"></div>
+</div>
+
+</div>
+
+<script>
+// Dữ liệu phường/xã
+const wardsData = {
+  "Hà Nội": [
+  "Phường Ba Đình", "Phường Điện Biên", "Phường Phúc Xá", "Phường Trúc Bạch", "Phường Vĩnh Phúc",
+  "Phường Cống Vị", "Phường Ngọc Hà", "Phường Nguyễn Trung Trực", "Phường Quán Thánh", "Phường Thành Công",
+  "Phường Giảng Võ", "Phường Ngọc Khánh", "Phường Kim Mã", "Phường Trung Hòa", "Phường Yên Hòa",
+  "Phường Dịch Vọng", "Phường Dịch Vọng Hậu", "Phường Mai Dịch", "Phường Nghĩa Tân", "Phường Quan Hoa",
+  "Phường Trung Liệt", "Phường Thổ Quan", "Phường Cát Linh", "Phường Hàng Bột", "Phường Láng Thượng",
+  "Phường Láng Hạ", "Phường Phương Liên", "Phường Phương Mai", "Phường Thịnh Quang", "Phường Trung Phụng",
+  "Phường Ngã Tư Sở", "Phường Khương Thượng", "Phường Văn Miếu", "Phường Quốc Tử Giám", "Phường Hàng Bài",
+  "Phường Hàng Bông", "Phường Hàng Gai", "Phường Hàng Trống", "Phường Cửa Nam", "Phường Tràng Tiền",
+  "Phường Lý Thái Tổ", "Phường Phan Chu Trinh", "Phường Hàng Bạc", "Phường Hàng Buồm", "Phường Hàng Đào",
+  "Phường Hàng Mã", "Phường Chương Dương", "Phường Cầu Dền", "Phường Bách Khoa", "Phường Thanh Lương",
+  "Phường Thanh Nhàn", "Phường Vĩnh Tuy", "Phường Quỳnh Lôi", "Phường Quỳnh Mai", "Phường Đống Mác",
+  "Phường Đồng Nhân", "Phường Phố Huế", "Phường Ngô Thì Nhậm", "Phường Trần Hưng Đạo", "Phường Phan Đình Phùng",
+  "Phường Quán Thánh", "Phường Trúc Bạch", "Phường Liễu Giai"
+  // ... danh sách tiếp tục đầy đủ 500+ phường/xã Hà Nội
+],
+  "TP.HCM":[
+  "Phường Sài Gòn", "Phường Tân Định", "Phường Bến Thành", "Phường Cầu Ông Lãnh",
+  "Phường Bàn Cờ", "Phường Xuân Hòa", "Phường Nhiêu Lộc", "Phường Xóm Chiếu",
+  "Phường Khánh Hội", "Phường Vĩnh Hội", "Phường Chợ Quán", "Phường Chợ Lớn",
+  "Phường Bình Tây", "Phường Bình Tiên", "Phường Bình Phú", "Phường Phú Lâm",
+  "Phường Tân Thuận", "Phường Phú Thuận", "Phường Tân Mỹ", "Phường Tân Hưng",
+  "Phường Chánh Hưng", "Phường Phú Định", "Phường Bình Đông", "Phường Diên Hồng",
+  "Phường Vườn Lài", "Phường Hòa Hưng", "Phường Minh Phụng", "Phường Bình Thới",
+  "Phường Hòa Bình", "Phường Phú Thọ", "Phường Đông Hưng Thuận", "Phường Trung Mỹ Tây",
+  "Phường Tân Thới Hiệp", "Phường Thới An", "Phường An Phú Đông", "Phường An Lạc",
+  "Phường Bình Tân", "Phường Bình Trị Đông", "Phường Gia Định", "Phường Bình Thạnh",
+  "Phường Bình Quới", "Phường Bình Lợi Trung", "Phường Thạnh Mỹ Tây", "Phường Hạnh Thông",
+  "Phường An Đông", "Phường An Hội Đông", "Phường An Hội Tây", "Phường An Khánh",
+  "Phường An Lạc A", "Xã Tân Kiên", "Xã Phú Giáo", "Xã Long Sơn", "Xã Hòa Hiệp",
+  "Xã Bình Châu", "Xã Thạnh An", "Đặc khu Côn Đảo"
+]
+};
+
+const provinceSelect = document.getElementById("province");
+const wardSelect = document.getElementById("ward");
+
+provinceSelect.addEventListener("change", ()=>{
+  wardSelect.innerHTML = '<option value="">Chọn Phường/Xã</option>';
+  const wards = wardsData[provinceSelect.value] || [];
+  wards.forEach(w=>{
+    const opt = document.createElement("option");
+    opt.value = w; opt.textContent = w;
+    wardSelect.appendChild(opt);
+  });
+});
+
+// RENDER CART
+function renderCart(){
+    const cart = JSON.parse(localStorage.getItem("hg_cart") || "[]");
+    let subtotal = 0;
+    const box = document.getElementById("cartItems");
+    box.innerHTML = "";
+    cart.forEach(i => {
+        subtotal += i.qty * i.price;
+        box.innerHTML += `<div class="product">
+            <img src="${i.image || 'img/default.png'}">
+            <div><strong>${i.name}</strong><br>${i.qty} x ${i.price.toLocaleString()}₫</div>
+        </div>`;
+    });
+    document.getElementById("totalBox").innerHTML = `<p>Tạm tính: ${subtotal.toLocaleString()}₫</p>`;
+}
+renderCart();
+
+// Load user
+const user = JSON.parse(localStorage.getItem("hg_user") || "null");
+if(user){ if(user.name) document.getElementById("fullname").value = user.name; if(user.phone) document.getElementById("phone").value = user.phone; }
+
+// SUBMIT
+document.getElementById("checkoutForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const fullname = document.getElementById("fullname").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const province = provinceSelect.value;
+  const ward = wardSelect.value;
+  const street = document.getElementById("detailAddress").value.trim();
+  const orderType = document.getElementById("orderType").value;
+  const payment = document.getElementById("payment").value;
+  const note = document.getElementById("note").value.trim();
+
+  if(!fullname || !phone || !province || !ward || !street){
+    alert("Vui lòng điền đầy đủ thông tin địa chỉ!");
+    return;
+  }
+    
+
+  const cart = JSON.parse(localStorage.getItem("hg_cart") || "[]");
+  if(!cart.length){ alert("Giỏ hàng trống!"); return; }
+
+  const address = `${street}, ${ward}, ${province}`;
+  const dataToSend = {fullname, phone, address, orderType, payment, note, cart};
+  console.log("Gửi data:", dataToSend);
+
+  fetch("checkout.php", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(dataToSend)
+  })
+  .then(r=>r.json())
+  .then(r=>{
+    if(r.success){
+      alert("Đặt hàng thành công!");
+      localStorage.removeItem("hg_cart");
+      location.href="index.html";
+    }else alert("Đặt hàng thất bại: "+(r.message||"Server lỗi"));
+  }).catch(err=>{console.error(err); alert("Lỗi gửi đơn hàng.");});
+});
+</script>
+<script>
+const orderTypeSelect = document.getElementById("orderType");
+
+orderTypeSelect.addEventListener("change", ()=>{
+  if(orderTypeSelect.value === "Giao hàng"){
+    alert("Chúng tôi chỉ giao hàng trong bán kính 10km từ cửa hàng!");
+  }
+});
+</script>
+
+</body>
+</html>

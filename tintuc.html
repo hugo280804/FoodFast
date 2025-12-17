@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HG Bites - Trang chủ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --accent:#C8102E;     
+      --accent2:#F2A900;    
+      --brown:#4A2C2A;      
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f7f7fb;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Đảm bảo main chiếm hết khoảng trống còn lại để footer đẩy xuống */
+    main {
+      flex: 1;
+      display: block;
+    }
+
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);color:#111;}
+    a{color:inherit;text-decoration:none;}
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:20px 32px; background:#1A1A1A; color:#fff; position:sticky; top:0; z-index:40; box-shadow:0 2px 12px rgba(0,0,0,0.5); min-height:90px;}
+    .logo { width:60px; height:60px; border-radius:50%; background:var(--accent2); color:#1A1A1A; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; border:3px solid #fff; box-shadow:0 0 8px rgba(0,0,0,0.4);}
+    .brand .logo { width:70px; height:70px; border-radius:50%; object-fit:contain; background-color:#fff; padding:4px; border:3px solid #fff; box-shadow:0 0 8px rgba(0,0,0,0.3);}
+    .nav-links{display:flex;gap:20px;align-items:center;}
+    .nav-links a{color:#fff;font-weight:600;font-size:16px;transition:0.2s;}
+    .nav-links a:hover{color:var(--accent2);}
+    .search{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,0.1);flex:1;max-width:480px;}
+    .search input{border:0;outline:0;font-size:16px;width:100%}
+    .actions{display:flex;gap:14px;align-items:center;}
+    .btn{padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-size:15px}
+    .btn-primary{background:var(--accent);color:#fff;font-weight:600}
+    .btn-primary:hover{background:#A30D24}
+    /* --- Nút Đăng nhập theo style Shopee/Tiki/KFC --- */
+.stars {
+  display: flex;
+  gap: 4px;
+  font-size: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.star {
+  color: #ccc;
+  transition: 0.2s;
+}
+
+.star.active {
+  color: #FFD60A;  /* màu vàng */
+  transform: scale(1.15);
+}
+
+
+.btn-login {
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.4);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.btn-login:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.7);
+}
+
+/* --- Nút Giỏ hàng chuẩn e-commerce --- */
+.btn-cart {
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.btn-cart:hover {
+  background: #f2f2f2;
+}
+
+/* --- Badge giỏ hàng chuẩn KFC/Tiki nhỏ gọn --- */
+.icon-badge {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 0 6px rgba(0,0,0,0.25);
+}
+
+    
+/* CHO HEADER */
+.nav {
+  display: flex;
+  flex-direction: column; /* header có 2 hàng */
+  align-items: stretch;   /* full chiều ngang */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background:#1A1A1A;
+  box-shadow:0 2px 12px rgba(0,0,0,0.5);
+}
+
+/* Hàng trên của header */
+/* Hàng trên của header */
+.nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;   /* giảm padding */
+  min-height: 0px;     /* giảm từ 90px xuống 70px */
+}
+
+/* Banner trong header */
+.top-banner {
+  background: #1A1A1A;
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;      /* giảm font */
+  padding: 2px 0;       /* giảm padding top/bottom */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* ===== SIDEBAR GIỎ HÀNG ===== */
+#cartSidebar {
+  position: fixed;
+  top: 0;
+  right: -420px; /* Ẩn ngoài màn hình */
+  width: 380px;
+  height: 100%;
+  background: #fff7ef; /* nền be nhạt */
+  box-shadow: -4px 0 20px rgba(0,0,0,0.25);
+  transition: right 0.35s ease;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  border-left: 3px solid #5A3825; /* nâu đậm */
+}
+
+/* Header của sidebar */
+#cartSidebar .cart-header {
+  padding: 20px;
+  border-bottom: 1px solid #d8c5b3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #5A3825; 
+  color: #f7efe6;
+}
+
+#cartSidebar h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#closeCart {
+  font-size: 20px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #f7efe6;
+  transition: 0.2s;
+}
+#closeCart:hover {
+  color: #EEDFCC;
+  transform: scale(1.2);
+}
+
+/* Danh sách sản phẩm trong giỏ */
+#cartItems {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Mỗi sản phẩm trong giỏ */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f7efe6;
+  border: 1px solid #e1d3c2;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    color: #5A3825;
+}
+
+.cart-item strong {
+  font-size: 15px;
+  color: #5A3825;
+}
+
+/* Số lượng */
+.qty-control {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.qty-btn {
+  background: #fff;
+  border: 1px solid #bfa48f;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #5A3825;
+  transition: 0.2s;
+}
+.qty-btn:hover {
+  background: #e8d7c8;
+}
+
+/* Footer */
+.cart-footer {
+  padding: 20px;
+  border-top: 1px solid #d8c5b3;
+  background: #fff;
+}
+
+#cartTotal {
+  font-weight: 700;
+  font-size: 18px;
+  color: #5A3825;
+}
+
+/* Nút Thanh toán */
+#checkoutBtn {
+  width: 100%;
+  padding: 12px;
+  background: #7A4C32;  /* nâu trung */
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.25s;
+}
+
+#checkoutBtn:hover {
+  background: #5A3825;  /* nâu đậm */
+}
+
+/* Scrollbar */
+#cartItems::-webkit-scrollbar {
+  width: 6px;
+}
+#cartItems::-webkit-scrollbar-thumb {
+  background: #bfa48f;
+  border-radius: 4px;
+}
+
+/* Footer – tổng tiền + nút thanh toán */
+#cartSidebar .cart-footer {
+  padding: 20px;
+  border-top: 1px solid #ddd;
+}
+
+#cartTotal {
+  font-weight: 700;
+  font-size: 18px;
+  color: #C8102E;
+}
+
+/* Nút Thanh toán */
+#checkoutBtn {
+  width: 100%;
+  padding: 12px;
+  background: #C8102E;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+#checkoutBtn:hover {
+  background: #a60c22;
+}
+
+/* ===== Scrollbar ===== */
+#cartItems::-webkit-scrollbar {
+  width: 6px;
+}
+#cartItems::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+/* ===== Card Tin tức ===== */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/* Hình ảnh tin tức */
+.news-img {
+  width: 100%;
+  height: 180px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+
+.news-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tiêu đề */
+.news-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #4A2C2A;
+  line-height: 1.3;
+}
+
+/* Ngày đăng */
+.news-date {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Mô tả */
+.news-desc {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+  max-height: 72px; /* 3 dòng */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Nút Xem chi tiết */
+.btn-read {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: #C8102E;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-read:hover {
+  background: #a60c22;
+}
+
+/* Grid Responsive (nếu muốn) */
+#newsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media(max-width:1000px){#newsGrid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){#newsGrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){#newsGrid{grid-template-columns:1fr;}}
+
+.btn-banner { padding: 6px 12px; background: #E4002B; color: #fff; border-radius: 20px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s; } .btn-banner:hover { background: #C8102E; }
+
+
+    .pill{background:#fff;color:#000;padding:6px 10px;border-radius:999px;font-size:14px}
+    .icon-badge{position:relative;}
+    .badge{position:absolute;top:-6px;right:-8px;background:#E4002B;color:#fff;border-radius:8px;padding:2px 6px;font-size:12px;}
+    .container{max-width:1200px;margin:22px auto;padding:0 20px;}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(12,16,20,0.04);display:flex;flex-direction:column;gap:12px;}
+    .product-img{height:140px;border-radius:10px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--muted);}
+    .price{font-weight:700;color:var(--accent);}
+    .cats{display:flex;gap:12px;overflow:auto;padding-bottom:6px;}
+    .cat{background:var(--card);padding:10px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(12,16,20,0.03);white-space:nowrap;cursor:pointer;}
+   footer{
+  margin-top:40px;
+  padding:0;
+  background: var(--brown);
+  color:#fff;
+}
+
+/* Footer top */
+.footer-top{
+  background: var(--brown);
+  padding: 36px 20px;
+  border-bottom: 8px solid var(--accent2);
+}
+
+.footer-grid{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap:28px;
+}
+
+/* Logo & mô tả */
+.footer-logo{
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:10px;
+  color: var(--accent2);
+}
+
+.footer-desc{
+  font-size:14px;
+  line-height:1.6;
+  color:#f5eee6;
+}
+
+/* Tiêu đề cột */
+.footer-col h4{
+  font-size:16px;
+  margin-bottom:12px;
+  color: var(--accent2);
+}
+
+/* Link */
+.footer-col ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.footer-col ul li{
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.footer-col ul li a{
+  color:#fff;
+  opacity:0.85;
+  transition:0.25s;
+}
+
+.footer-col ul li a:hover{
+  opacity:1;
+  color: var(--accent2);
+  padding-left:4px;
+}
+
+/* Contact */
+.footer-contact i{
+  margin-right:8px;
+  color: var(--accent2);
+}
+
+/* Social */
+.footer-social{
+  margin-top:10px;
+}
+
+.footer-social a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background: var(--accent2);
+  color: var(--brown);
+  margin-right:8px;
+  font-size:15px;
+  transition:0.25s;
+}
+
+.footer-social a:hover{
+  background:#fff;
+  transform: translateY(-4px);
+}
+
+/* Footer bottom */
+.footer-bottom{
+  background:#FFF4CC;
+  color:#4A2C2A;
+  text-align:center;
+  padding:14px;
+  font-size:14px;
+  font-weight:600;
+}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr);}}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);}.nav-links{display:none;}}
+    @media(max-width:420px){.grid{grid-template-columns:1fr;}}
+    .muted{color:var(--muted);}
+    .text-sm{font-size:13px;}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="nav">
+  <div class="nav-top">
+    <div style="display:flex;align-items:center;gap:16px">
+      <div class="brand">
+        <img src="img/favicon.ico" alt="HG Bites Logo" class="logo">
+      </div>
+      <div>
+        <div style="font-weight:700; font-size:20px">HG Bites</div>
+        <div class="muted text-sm" style="color:#ddd">Fast. Fresh. Friendly.</div>
+      </div>
+    </div>
+
+    <div class="nav-links">
+       <a href="index.html">Menu</a>
+      <a href="khuyenmai.html">Khuyến mãi</a>
+      <a href="lienhe.html">Liên hệ</a>
+      <a href="tintuc.html">Tin tức</a>
+      <a href="thongtindonhang.html">Theo dõi đơn hàng</a>
+    </div>
+
+    
+<div class="actions">
+
+  <!-- Tên người dùng -->
+  <span id="showName" style="color:#fff; font-weight:600;"></span>
+
+  <!-- Nút đăng nhập -->
+  <a href="config.php" class="btn-login" id="loginBtn">
+    🔐 Đăng nhập
+  </a>
+
+  <!-- Nút giỏ hàng -->
+  <div class="icon-badge">
+  <button class="btn-cart" id="cartBtn">🛒 Giỏ hàng</button>
+  <div class="badge" id="cartCount">0</div>
+</div>
+
+  <!-- SIDEBAR GIỎ HÀNG -->
+<div id="cartSidebar">
+  <div class="cart-header">
+    <h3>Giỏ hàng</h3>
+    <button id="closeCart">✖</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-footer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span>Tổng tiền:</span>
+      <span id="cartTotal">0₫</span>
+    </div>
+    <a href="checkout.html">
+    <button id="checkoutBtn">Thanh toán</button>
+    </a>
+  </div>
+</div>
+
+
+</div>
+
+
+  </div>
+
+  <!-- BANNER NẰM TRONG HEADER -->
+  
+</header>
+
+<main class="container">
+  <div class="section-title">
+    <h2>Tin tức mới nhất</h2>
+  </div>
+  <div class="grid" id="newsGrid">
+    <!-- Dữ liệu từ PHP sẽ được render tại đây -->
+  </div>
+</main>
+
+
+
+
+
+
+
+<footer>
+  <div class="footer-top">
+    <div class="container footer-grid">
+
+      <!-- CỘT 1: GIỚI THIỆU -->
+      <div class="footer-col">
+        <div class="footer-logo">HG Bites</div>
+        <p class="footer-desc">
+          Fast. Fresh. Friendly. <br>
+          Thương hiệu thức ăn nhanh mang đến hương vị tươi ngon, 
+          phục vụ nhanh chóng và trải nghiệm thân thiện cho mọi khách hàng.
+        </p>
+      </div>
+
+      <!-- CỘT 2: LIÊN KẾT NHANH -->
+      <div class="footer-col">
+        <h4>Liên kết nhanh</h4>
+        <ul>
+      <li><a href="index.html">Menu</a></li>
+          <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+          <li><a href="lienhe.html">Liên hệ</a></li>
+          <li><a href="tintuc.html">Tin tức</a></li>
+          <li><a href="thongtindonhang.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </div>
+
+      <!-- CỘT 3: THÔNG TIN LIÊN HỆ -->
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> 123 Nguyễn Văn A, TP.HCM</li>
+          <li><i class="fa-solid fa-phone"></i> 0901 234 567</li>
+          <li><i class="fa-solid fa-envelope"></i> support@hgbites.vn</li>
+          <li><i class="fa-solid fa-clock"></i> 08:00 – 22:00 (Hàng ngày)</li>
+        </ul>
+      </div>
+
+      <!-- CỘT 4: MẠNG XÃ HỘI -->
+      <div class="footer-col">
+        <h4>Kết nối với chúng tôi</h4>
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <p class="footer-desc">
+          Theo dõi HG Bites để nhận ưu đãi và món mới mỗi tuần 🍔🍟
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="footer-bottom">
+    © 2025 HG Bites. All rights reserved. <br>
+    Inspired by Burger King Style
+  </div>
+</footer>
+
+<!-- Modal xem chi tiết tin tức -->
+<div id="newsModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:999;">
+  <div style="background:#fff; border-radius:12px; max-width:600px; width:90%; padding:20px; position:relative; max-height:80%; overflow-y:auto;">
+    <button id="closeModal" style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:20px; cursor:pointer;">✖</button>
+    <h2 id="modalTitle" style="margin-top:0;"></h2>
+    <div id="modalContent" style="white-space:pre-wrap; line-height:1.5;"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // ===== Hiển thị tên người dùng nếu đã đăng nhập =====
+  const showName = document.getElementById("showName");
+  const loginBtn = document.getElementById("loginBtn");
+  const userData = JSON.parse(localStorage.getItem("hg_user") || "{}");
+
+  if (userData && userData.name) {
+    showName.textContent = `Xin chào, ${userData.name}`;
+    loginBtn.style.display = "block";   // Ẩn nút đăng nhập
+  } else {
+    showName.textContent = "";
+    loginBtn.style.display = "flex";   // Hiện nút đăng nhập
+  }
+
+  // ===== Sidebar giỏ hàng =====
+  const cartBtn = document.getElementById("cartBtn");
+  const cartSidebar = document.getElementById("cartSidebar");
+  const closeCart = document.getElementById("closeCart");
+
+  cartBtn.addEventListener('click', () => {
+    cartSidebar.style.right = '0';
+  });
+
+  closeCart.addEventListener('click', () => {
+    cartSidebar.style.right = '-420px';
+  });
+
+  // ===== Fetch tin tức =====
+  const newsGrid = document.getElementById("newsGrid");
+  const newsModal = document.getElementById("newsModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalContent = document.getElementById("modalContent");
+  const closeModal = document.getElementById("closeModal");
+
+  fetch('tintuc.php')
+    .then(res => res.json())
+    .then(data => {
+      if(data.success){
+        if(!data.news || data.news.length === 0){
+          newsGrid.innerHTML = '<p>Chưa có tin tức nào.</p>';
+          return;
+        }
+
+        data.news.forEach(item => {
+          const card = document.createElement('div');
+          card.classList.add('card');
+
+          card.innerHTML = `
+           
+            <div class="news-title">${item.title}</div>
+            <div class="news-date">${item.date_post}</div>
+            <div class="news-desc">${item.description ? item.description.substring(0, 100) + '...' : 'Không có mô tả'}</div>
+            <button class="btn-read">Xem chi tiết</button>
+          `;
+
+          newsGrid.appendChild(card);
+
+          // Bấm xem chi tiết
+          const btnRead = card.querySelector('.btn-read');
+          btnRead.addEventListener('click', () => {
+            modalTitle.textContent = item.title;
+            modalContent.textContent = item.description || 'Không có nội dung';
+            newsModal.style.display = 'flex';
+          });
+        });
+      } else {
+        newsGrid.innerHTML = `<p style="color:red;">Lỗi: ${data.msg}</p>`;
+      }
+    })
+    .catch(err => {
+      newsGrid.innerHTML = `<p style="color:red;">Lỗi fetch: ${err}</p>`;
+    });
+
+  // ===== Modal tin tức =====
+  closeModal.addEventListener('click', () => {
+    newsModal.style.display = 'none';
+  });
+
+  newsModal.addEventListener('click', (e) => {
+    if(e.target === newsModal){
+      newsModal.style.display = 'none';
+    }
+  });
+
+});
+</script>
+
+
+
+
+<script src="cart.js"></script>
+
+</body>
+
+
+</html>

@@ -1,0 +1,111 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #fff;
+}
+
+/* 🔥 HEADER */
+.header {
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header .container {
+    width: 95%;
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 🔥 LOGO (đã chỉnh vừa đẹp) */
+.logo img {
+    width: 110px;   /* chỉnh kích thước logo */
+    height: auto;
+    display: block;
+}
+
+/* NAV */
+.nav a {
+    margin: 0 18px;
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.nav a:hover {
+    color: #E4002B;
+}
+
+/* ICONS */
+.header-icons i {
+    font-size: 20px;
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+.header-icons i:hover {
+    color: #E4002B;
+}
+
+/* 🔥 HERO SECTION */
+.hero {
+    width: 95%;
+    max-width: 1250px;
+    margin: 40px auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-text h1 {
+    font-size: 44px;
+    font-weight: 800;
+    color: #E4002B;
+}
+
+.hero-text p {
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #E4002B;
+    color: white;
+    font-size: 17px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #c10022;
+}
+
+/* HERO IMAGE */
+.hero-img {
+    width: 480px;
+    border-radius: 12px;
+}
+
+/* 🔥 FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px 0;
+    background: #111;
+    color: white;
+    margin-top: 50px;
+}

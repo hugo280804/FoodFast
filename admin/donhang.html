@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HG Bites Admin - Đơn hàng</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #f4f6f8;
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 230px;
+  background: #0D3B66;
+  height: 100vh;
+  padding-top: 20px;
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+.sidebar h2 { text-align: center; margin-bottom: 30px; }
+.sidebar a { display: flex; align-items: center; gap: 10px; padding: 14px 20px; color: #fff; text-decoration: none; font-size: 16px; transition: 0.2s; }
+.sidebar a:hover { background: #F4D35E; color: #111; }
+.sidebar a.active { background:#F4D35E; color:#111; }
+
+/* CONTENT */
+.content {
+  margin-left: 230px;
+  padding: 20px;
+  width: calc(100% - 230px);
+}
+
+h1 { margin-top: 0; }
+
+/* SEARCH */
+#searchInput {
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+th {
+  background: #0D3B66;
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+}
+td { padding: 12px; border-bottom: 1px solid #eee; }
+tr:hover td { background: #F4D35E; color: #111; }
+
+/* BUTTONS */
+button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-view { background: #06D6A0; color: #fff; }
+.btn-status { background: #FFD166; }
+.btn-delete { background: #EF476F; color: #fff; }
+tr:hover .btn-view, tr:hover .btn-status, tr:hover .btn-delete { filter: brightness(0.9); }
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  animation: fadeIn 0.2s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.modal-content select { width: 100%; padding: 8px; margin-bottom: 12px; border-radius:6px; border:1px solid #ccc; }
+.modal-content table { width:100%; margin-top:10px; border-collapse: collapse; }
+.modal-content th, .modal-content td { padding:6px; border:1px solid #eee; text-align:left; }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>HG Admin</h2>
+  <a href="admin.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
+  <a href="sanpham.html"><i class="fa-solid fa-burger"></i> Sản phẩm</a>
+  <a href="danhmuc.html"><i class="fa-solid fa-list"></i> Danh mục</a>
+  <a href="donhang.html" class="active"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+  <a href="#"><i class="fa-solid fa-gear"></i> Cài đặt</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+  <h1>Quản lý đơn hàng</h1>
+  <div style="margin-bottom:12px;">
+  <label>Lọc trạng thái: </label>
+  <select id="filterStatus">
+    <option value="">Tất cả</option>
+    <option value="Đang xử lý">Chờ xác nhận</option>
+    <option value="Đang xử lý">Đang xử lý</option>
+    <option value="Đang giao">Đang giao</option>
+    <option value="Hoàn tất">Hoàn tất</option>
+    <option value="Hủy">Hủy</option>
+  </select>
+
+  <label>Lọc phương thức thanh toán: </label>
+  <select id="filterPayment">
+    <option value="">Tất cả</option>
+    <option value="Tiền mặt">Tiền mặt</option>
+    <option value="Chuyển khoản">Chuyển khoản</option>
+  </select>
+
+  <label>Lọc hình thức: </label>
+  <select id="filterType">
+    <option value="">Tất cả</option>
+    <option value="Tại quán">Tại chỗ</option>
+    <option value="Giao hàng">Giao hàng</option>
+  </select>
+</div>
+
+  <input type="text" id="searchInput" placeholder="Tìm kiếm đơn hàng...">
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Khách hàng</th>
+        <th>SĐT</th>
+        <th>Địa chỉ</th>
+         <th>PT Thanh toán</th>
+        <th>Ghi chú</th>
+        <th>Hình thức</th>
+        <th>Trạng thái</th>
+        <th>Tổng tiền</th>
+        <th>Ngày</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody id="ordersTableBody"></tbody>
+  </table>
+</div>
+<!-- MODAL CHI TIẾT ĐƠN HÀNG -->
+<div class="modal" id="orderDetailModal">
+  <div class="modal-content">
+    <h3>Chi tiết đơn hàng</h3>
+
+    <p>Phương thức: <span id="modalPaymentMethod"></span></p>
+
+    <label>Trạng thái:</label>
+    <select id="detailStatus">
+     <option value="Chờ xác nhận">Chờ xác nhận</option>
+<option value="Đang xử lý">Đang xử lý</option>
+<option value="Đang giao">Đang giao</option>
+<option value="Hoàn tất">Hoàn tất</option>
+<option value="Hủy">Hủy</option>
+      
+    </select>
+   
+    <button onclick="updateOrder()" class="btn-status">Cập nhật</button>
+    <button onclick="closeOrderDetail()">Đóng</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Sản phẩm</th>
+          <th>Số lượng</th>
+          <th>Ghi chú</th>
+          <th>Giá</th>
+        </tr>
+      </thead>
+      <tbody id="orderProductsTableBody">
+        <tr><td colspan="5">Chọn đơn hàng để xem chi tiết</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+let currentOrderId = null;
+
+/* LOAD ORDERS */
+function loadOrders(){
+  fetch('donhang.php')
+    .then(res => res.text())
+    .then(html => { 
+      document.getElementById('ordersTableBody').innerHTML = html; 
+      filterOrders(); // lọc sau khi load
+    });
+}
+
+function filterOrders(){
+  const statusVal = document.getElementById('filterStatus').value.toLowerCase();
+  const paymentVal = document.getElementById('filterPayment').value.toLowerCase();
+  const typeVal = document.getElementById('filterType').value.toLowerCase();
+  const searchVal = document.getElementById('searchInput').value.toLowerCase();
+
+  document.querySelectorAll('#ordersTableBody tr').forEach(tr => {
+    // Lấy toàn bộ text trong tr
+    const rowText = tr.textContent.toLowerCase();
+
+    // Lấy cột riêng để lọc select
+    const status = tr.querySelector('td:nth-child(8)')?.innerText.toLowerCase() || '';
+    const payment = tr.querySelector('td:nth-child(5)')?.innerText.toLowerCase() || '';
+    const type = tr.querySelector('td:nth-child(7)')?.innerText.toLowerCase() || '';
+
+    // Điều kiện hiển thị
+    if(
+      (statusVal === '' || status.includes(statusVal)) &&
+      (paymentVal === '' || payment.includes(paymentVal)) &&
+      (typeVal === '' || type.includes(typeVal)) &&
+      (searchVal === '' || rowText.includes(searchVal)) // tìm kiếm theo tất cả cột
+    ){
+      tr.style.display = '';
+    } else {
+      tr.style.display = 'none';
+    }
+  });
+}
+
+/* Gán sự kiện */
+document.getElementById('searchInput').addEventListener('input', filterOrders);
+document.getElementById('filterStatus').addEventListener('change', filterOrders);
+document.getElementById('filterPayment').addEventListener('change', filterOrders);
+document.getElementById('filterType').addEventListener('change', filterOrders);
+
+/* VIEW ORDER */
+function viewOrder(btn){
+  const tr = btn.closest('tr');
+  currentOrderId = tr.children[0].innerText;
+
+  // SỬA LẠI ĐÚNG CỘT TRẠNG THÁI (cột 8 → index 7)
+  document.getElementById('detailStatus').value = tr.children[7].innerText;
+
+  document.getElementById('modalPaymentMethod').innerText = tr.children[4].innerText;
+
+  const tbody = document.getElementById('orderProductsTableBody');
+  tbody.innerHTML = "<tr><td colspan='5'>Đang tải...</td></tr>";
+
+  fetch(`chitietdonhang.php?madon=${currentOrderId}`)
+    .then(res => res.text())
+    .then(html => { tbody.innerHTML = html; })
+    .catch(()=> tbody.innerHTML = "<tr><td colspan='5'>Lỗi tải chi tiết</td></tr>");
+
+  document.getElementById('orderDetailModal').style.display='flex';
+}
+
+
+/* CLOSE MODAL */
+function closeOrderDetail(){ document.getElementById('orderDetailModal').style.display='none'; }
+
+/* UPDATE STATUS */
+function updateOrder(){
+    const orderId = currentOrderId;
+    if(!orderId) return;
+
+    const newStatus = document.getElementById('detailStatus').value;
+
+    fetch('updateOrder.php', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: `madon=${orderId}&status=${encodeURIComponent(newStatus)}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            alert('Cập nhật thành công!');
+            closeOrderDetail();
+            loadOrders();
+        } else {
+            alert('Cập nhật thất bại: ' + data.message);
+        }
+    })
+    .catch(()=> alert('Lỗi server!'));
+}
+
+/* CLICK VIEW BUTTON */
+document.getElementById('ordersTableBody').addEventListener('click', function(e){
+  if(e.target.classList.contains('btn-view')) viewOrder(e.target);
+});
+
+/* LOAD ON DOM */
+document.addEventListener('DOMContentLoaded', ()=>{ loadOrders(); });
+
+</script>
+
+</body>
+</html>

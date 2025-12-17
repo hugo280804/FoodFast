@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HG Bites - Trang chủ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <style>
+    :root{
+      --accent:#C8102E;     
+      --accent2:#F2A900;    
+      --brown:#4A2C2A;      
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f7f7fb;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Đảm bảo main chiếm hết khoảng trống còn lại để footer đẩy xuống */
+    main {
+      flex: 1;
+      display: block;
+    }
+
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);color:#111;}
+    a{color:inherit;text-decoration:none;}
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:20px 32px; background:#1A1A1A; color:#fff; position:sticky; top:0; z-index:40; box-shadow:0 2px 12px rgba(0,0,0,0.5); min-height:90px;}
+    .logo { width:60px; height:60px; border-radius:50%; background:var(--accent2); color:#1A1A1A; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; border:3px solid #fff; box-shadow:0 0 8px rgba(0,0,0,0.4);}
+    .brand .logo { width:70px; height:70px; border-radius:50%; object-fit:contain; background-color:#fff; padding:4px; border:3px solid #fff; box-shadow:0 0 8px rgba(0,0,0,0.3);}
+    .nav-links{display:flex;gap:20px;align-items:center;}
+    .nav-links a{color:#fff;font-weight:600;font-size:16px;transition:0.2s;}
+    .nav-links a:hover{color:var(--accent2);}
+    .search{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,0.1);flex:1;max-width:480px;}
+    .search input{border:0;outline:0;font-size:16px;width:100%}
+    .actions{display:flex;gap:14px;align-items:center;}
+    .btn{padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-size:15px}
+    .btn-primary{background:var(--accent);color:#fff;font-weight:600}
+    .btn-primary:hover{background:#A30D24}
+    /* --- Nút Đăng nhập theo style Shopee/Tiki/KFC --- */
+.stars {
+  display: flex;
+  gap: 4px;
+  font-size: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.star {
+  color: #ccc;
+  transition: 0.2s;
+}
+
+.star.active {
+  color: #FFD60A;  /* màu vàng */
+  transform: scale(1.15);
+}
+
+
+.btn-login {
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.4);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.btn-login:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.7);
+}
+
+/* --- Nút Giỏ hàng chuẩn e-commerce --- */
+.btn-cart {
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.btn-cart:hover {
+  background: #f2f2f2;
+}
+
+/* --- Badge giỏ hàng chuẩn KFC/Tiki nhỏ gọn --- */
+.icon-badge {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 0 6px rgba(0,0,0,0.25);
+}
+
+    
+/* CHO HEADER */
+.nav {
+  display: flex;
+  flex-direction: column; /* header có 2 hàng */
+  align-items: stretch;   /* full chiều ngang */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background:#1A1A1A;
+  box-shadow:0 2px 12px rgba(0,0,0,0.5);
+}
+
+/* Hàng trên của header */
+/* Hàng trên của header */
+.nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;   /* giảm padding */
+  min-height: 0px;     /* giảm từ 90px xuống 70px */
+}
+
+/* Banner trong header */
+.top-banner {
+  background: #1A1A1A;
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;      /* giảm font */
+  padding: 2px 0;       /* giảm padding top/bottom */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* ===== SIDEBAR GIỎ HÀNG ===== */
+#cartSidebar {
+  position: fixed;
+  top: 0;
+  right: -380px; /* Ẩn ngoài màn hình */
+  width: 380px;
+  height: 100%;
+  background: #fff7ef; /* nền be nhạt */
+  box-shadow: -4px 0 20px rgba(0,0,0,0.25);
+  transition: right 0.35s ease;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  border-left: 3px solid #5A3825; /* nâu đậm */
+}
+
+/* Header của sidebar */
+#cartSidebar .cart-header {
+  padding: 20px;
+  border-bottom: 1px solid #d8c5b3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #5A3825; 
+  color: #f7efe6;
+}
+
+#cartSidebar h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#closeCart {
+  font-size: 20px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #f7efe6;
+  transition: 0.2s;
+}
+#closeCart:hover {
+  color: #EEDFCC;
+  transform: scale(1.2);
+}
+
+/* Danh sách sản phẩm trong giỏ */
+#cartItems {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Mỗi sản phẩm trong giỏ */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f7efe6;
+  border: 1px solid #e1d3c2;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.cart-item strong {
+  font-size: 15px;
+  color: #5A3825;
+}
+
+/* Số lượng */
+.qty-control {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.qty-btn {
+  background: #fff;
+  border: 1px solid #bfa48f;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #5A3825;
+  transition: 0.2s;
+}
+.qty-btn:hover {
+  background: #e8d7c8;
+}
+
+/* Footer */
+.cart-footer {
+  padding: 20px;
+  border-top: 1px solid #d8c5b3;
+  background: #fff;
+}
+
+#cartTotal {
+  font-weight: 700;
+  font-size: 18px;
+  color: #5A3825;
+}
+
+/* Nút Thanh toán */
+#checkoutBtn {
+  width: 100%;
+  padding: 12px;
+  background: #7A4C32;  /* nâu trung */
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.25s;
+}
+
+#checkoutBtn:hover {
+  background: #5A3825;  /* nâu đậm */
+}
+
+/* Scrollbar */
+#cartItems::-webkit-scrollbar {
+  width: 6px;
+}
+#cartItems::-webkit-scrollbar-thumb {
+  background: #bfa48f;
+  border-radius: 4px;
+}
+
+/* Footer – tổng tiền + nút thanh toán */
+#cartSidebar .cart-footer {
+  padding: 20px;
+  border-top: 1px solid #ddd;
+}
+
+#cartTotal {
+  font-weight: 700;
+  font-size: 18px;
+  color: #C8102E;
+}
+
+/* Nút Thanh toán */
+#checkoutBtn {
+  width: 100%;
+  padding: 12px;
+  background: #C8102E;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+#checkoutBtn:hover {
+  background: #a60c22;
+}
+
+/* ===== Scrollbar ===== */
+#cartItems::-webkit-scrollbar {
+  width: 6px;
+}
+#cartItems::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.site-footer {
+  background: #0D3B66;
+  color: #fff;
+  font-size: 14px;
+}
+
+.footer-top {
+  padding: 40px 20px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer-logo {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.footer-col h4 {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col a {
+  color: #ddd;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: #F4D35E;
+}
+
+/* LIÊN HỆ */
+.footer-contact i {
+  color: #F4D35E;
+  margin-right: 8px;
+}
+
+/* ICON MẠNG XÃ HỘI */
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #F4D35E;
+  color: #111;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+  text-align: center;
+  padding: 14px;
+  background: #062743;
+  color: #ccc;
+  font-size: 13px;
+}
+
+.btn-banner { padding: 6px 12px; background: #E4002B; color: #fff; border-radius: 20px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s; } .btn-banner:hover { background: #C8102E; }
+
+
+    .pill{background:#fff;color:#000;padding:6px 10px;border-radius:999px;font-size:14px}
+  
+    .container{max-width:1200px;margin:22px auto;padding:0 20px;}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(12,16,20,0.04);display:flex;flex-direction:column;gap:12px;}
+    .product-img{height:140px;border-radius:10px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--muted);}
+    .price{font-weight:700;color:var(--accent);}
+    .cats{display:flex;gap:12px;overflow:auto;padding-bottom:6px;}
+    .cat{background:var(--card);padding:10px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(12,16,20,0.03);white-space:nowrap;cursor:pointer;}
+    footer{margin-top:40px;padding:0;}
+    .footer-top{background:var(--brown);color:#fff;padding:28px 20px;border-bottom:8px solid var(--accent2);}
+    .footer-grid{display:flex;gap:24px;flex-wrap:wrap;}
+    .footer-bottom{background:#FFF4CC;color:#4A2C2A;text-align:center;padding:14px;font-size:14px;font-weight:600;}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr);}}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);}.nav-links{display:none;}}
+    @media(max-width:420px){.grid{grid-template-columns:1fr;}}
+    .muted{color:var(--muted);}
+    .text-sm{font-size:13px;}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="nav">
+  <div class="nav-top">
+    <div style="display:flex;align-items:center;gap:16px">
+      <div class="brand">
+        <img src="img/favicon.ico" alt="HG Bites Logo" class="logo">
+      </div>
+      <div>
+        <div style="font-weight:700; font-size:20px">HG Bites</div>
+        <div class="muted text-sm" style="color:#ddd">Fast. Fresh. Friendly.</div>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html">Menu</a>
+      <a href="khuyenmai.html">Khuyến mãi</a>
+      <a href="lienhe.html">Liên hệ</a>
+      <a href="tintuc.html">Tin tức</a>
+      <a href="thongtindonhang.html">Theo dõi đơn hàng</a>
+     
+    </div>
+
+    <div style="display:flex;gap:14px;align-items:center;flex:1;justify-content:center;max-width:520px">
+      <div class="search" role="search">
+        <input id="searchInput" placeholder="Tìm món: burger, pizza, nước..." />
+      </div>
+    </div>
+<div class="actions">
+
+  <!-- Tên người dùng -->
+  <span id="showName" style="color:#fff; font-weight:600;"></span>
+
+
+  <!-- Nút đăng nhập -->
+  <a href="config.php" class="btn-login" id="loginBtn">
+    🔐 Đăng nhập
+  </a>
+
+  <!-- Nút giỏ hàng -->
+  <div class="icon-badge">
+    <button class="btn-cart" id="cartBtn">
+      🛒 Giỏ hàng
+    </button>
+    <div class="badge" id="cartCount">0</div>
+  </div>
+
+</div>
+
+
+  </div>
+
+  <!-- BANNER NẰM TRONG HEADER -->
+  
+</header>
+
+
+
+
+
+<main>
+  
+  <section id="menu" class="container">
+    <div class="section-title">
+      <h2>Thực đơn nổi bật</h2>
+      <div class="muted">Gọi món nhanh — giao tận nơi</div>
+    </div>
+    <div class="cats" id="categoryList"></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+  <!-- Thêm vào cuối <body> trước </body> -->
+
+<!-- GIỎ HÀNG SIDEBAR -->
+<div id="cartSidebar">
+  
+  <div class="cart-header">
+    <h3>Giỏ hàng</h3>
+    <button id="closeCart">✖</button>
+  </div>
+
+  <div id="cartItems">
+    <!-- Sản phẩm sẽ nằm đây -->
+  </div>
+
+  <div class="cart-footer">
+    <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:10px;">
+      <span>Tổng cộng:</span>
+      <span id="cartTotal">0₫</span>
+    </div>
+    <a href="checkout.html">
+    <button id="checkoutBtn">Thanh toán</button>
+    </a>
+  </div>
+
+</div>
+
+
+</main>
+
+<footer>
+  <footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-container">
+
+      <!-- GIỚI THIỆU -->
+      <div class="footer-col">
+        <h3 class="footer-logo">HG Bites</h3>
+        <p>
+          Fast. Fresh. Friendly.<br>
+          Chuỗi thức ăn nhanh phục vụ chất lượng – nhanh chóng – thân thiện.
+        </p>
+      </div>
+
+      <!-- LIÊN KẾT -->
+      <div class="footer-col">
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="index.html">Menu</a></li>
+          <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+          <li><a href="lienhe.html">Liên hệ</a></li>
+          <li><a href="tintuc.html">Tin tức</a></li>
+          <li><a href="thongtindonhang.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </div>
+
+      <!-- LIÊN HỆ -->
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i>123 Đường FastFood, Quận 1, TP.HCM</li>
+          <li><i class="fa-solid fa-phone"></i> 0901 234 567</li>
+          <li><i class="fa-solid fa-envelope"></i> support@hgbites.vn</li>
+        </ul>
+      </div>
+
+      <!-- MẠNG XÃ HỘI -->
+      <div class="footer-col">
+        <h4>Kết nối</h4>
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+   <div class="footer-bottom">
+    © 2025 HG Bites. All rights reserved. <br>
+    Inspired by Burger King Style
+  </div>
+</footer>
+
+</footer>
+
+<script>
+  /* ================= DOM ================= */
+const cartSidebar   = document.getElementById("cartSidebar");
+const cartItems     = document.getElementById("cartItems");
+const cartTotal     = document.getElementById("cartTotal");
+const cartBtn       = document.getElementById("cartBtn");
+const closeCartBtn  = document.getElementById("closeCart");
+const cartCount     = document.getElementById("cartCount");
+const categoryList  = document.getElementById("categoryList");
+const productGrid   = document.getElementById("productGrid");
+const searchInput   = document.getElementById("searchInput");
+const showName      = document.getElementById("showName");
+const loginBtn      = document.getElementById("loginBtn");
+
+let PRODUCTS = [];
+let CATEGORIES = [];
+
+/* ================= CART STORAGE ================= */
+function getCart() {
+    return JSON.parse(localStorage.getItem("hg_cart") || "[]");
+}
+
+function saveCart(cart) {
+    localStorage.setItem("hg_cart", JSON.stringify(cart));
+    updateBadge();
+    renderCart();
+}
+
+/* ================= CART UI ================= */
+function updateBadge() {
+    const cart = getCart();
+    cartCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+}
+
+function renderCart() {
+    const cart = getCart();
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    if(cart.length === 0){
+        cartItems.innerHTML = `<div style="text-align:center;padding:20px;">Giỏ hàng trống</div>`;
+    } else {
+        cart.forEach((item, idx) => {
+            const price = Number(item.price);
+            const qty   = Number(item.qty);
+            const itemTotal = price * qty;
+            total += itemTotal;
+
+            const row = document.createElement("div");
+            row.className = "cart-item";
+            row.innerHTML = `
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <img src="${item.image || 'img/default.png'}"
+                         style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <span>${price.toLocaleString()}₫ x ${qty} = <b>${itemTotal.toLocaleString()}₫</b></span>
+                    </div>
+                </div>
+                <div class="qty-control">
+                    <button class="qty-btn" onclick="changeQty(${idx},-1)">-</button>
+                    <span>${qty}</span>
+                    <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+                    <button class="qty-btn" style="color:red;background:none;border:none"
+                        onclick="removeItem(${idx})">✖</button>
+                </div>
+            `;
+            cartItems.appendChild(row);
+        });
+    }
+
+    cartTotal.textContent = total.toLocaleString() + "₫";
+}
+
+/* ================= CART ACTIONS ================= */
+function addToCart(product) {
+    let cart = getCart();
+    let item = cart.find(i => i.name === product.name);
+
+    if(item){
+        item.qty++;
+    } else {
+        cart.push({
+            name: product.name,
+            price: Number(product.price),
+            category: product.category,
+            image: product.image || "",
+            qty: 1
+        });
+    }
+
+    saveCart(cart);
+    cartSidebar.style.right = "0";
+}
+
+function changeQty(index, delta) {
+    let cart = getCart();
+    cart[index].qty += delta;
+    if(cart[index].qty <= 0) cart.splice(index, 1);
+    saveCart(cart);
+}
+
+function removeItem(index) {
+    let cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+}
+
+/* ================= SIDEBAR EVENTS ================= */
+cartBtn.addEventListener("click", () => cartSidebar.style.right = "0");
+closeCartBtn.addEventListener("click", () => cartSidebar.style.right = "-380px");
+
+/* ================= LOAD DATA ================= */
+async function loadData() {
+    try {
+        const res = await fetch("sanpham.php");
+        const data = await res.json();
+
+        if(!data.success){
+            console.error(data.message);
+            return;
+        }
+
+        PRODUCTS = data.products;
+        CATEGORIES = data.categories;
+
+        renderCategories();
+        renderProducts(PRODUCTS);
+        updateBadge();
+    } catch(err) {
+        console.error("Lỗi tải sản phẩm:", err);
+    }
+}
+
+/* ================= RENDER PRODUCTS ================= */
+function renderProducts(list) {
+    productGrid.innerHTML = "";
+
+    list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;">
+                <div style="font-weight:700">${p.name}</div>
+                <div class="price">${Number(p.price).toLocaleString()}₫</div>
+            </div>
+            <div class="product-img">
+                ${p.image ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">` : "🍽️"}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto">
+                <span class="muted">${p.category}</span>
+                <div style="display:flex;gap:8px">
+                    <button class="btn quickViewBtn">Xem</button>
+                    <button class="btn btn-primary addBtn">Thêm</button>
+                </div>
+            </div>
+        `;
+
+        productGrid.appendChild(card);
+
+        card.querySelector(".addBtn").addEventListener("click", () => addToCart(p));
+        card.querySelector(".quickViewBtn").addEventListener("click", () => quickView(p));
+    });
+}
+
+/* ================= CATEGORIES ================= */
+function renderCategories() {
+    categoryList.innerHTML = "";
+    const all = document.createElement("div");
+    all.className = "cat";
+    all.textContent = "Tất cả";
+    all.onclick = () => renderProducts(PRODUCTS);
+    categoryList.appendChild(all);
+
+    CATEGORIES.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "cat";
+        div.textContent = c.name;
+        div.onclick = () => renderProducts(PRODUCTS.filter(p => p.category === c.name));
+        categoryList.appendChild(div);
+    });
+}
+
+/* ================= QUICK VIEW ================= */
+function quickView(p) {
+    alert(`${p.name}\n${Number(p.price).toLocaleString()}₫\n${p.category}`);
+}
+
+/* ================= SEARCH ================= */
+searchInput.addEventListener("input", () => {
+    const keyword = searchInput.value.toLowerCase().trim();
+    const filtered = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(keyword) ||
+        p.category.toLowerCase().includes(keyword)
+    );
+    renderProducts(filtered);
+});
+
+/* ================= START ================= */
+document.addEventListener("DOMContentLoaded", () => {
+    renderCart();
+    updateBadge();
+    loadData();
+
+    // Hiển thị tên người dùng nếu đã đăng nhập
+    const userData = JSON.parse(localStorage.getItem("hg_user") || "null");
+    if(userData && userData.name){
+        showName.textContent = `Xin chào, ${userData.name}`;
+        loginBtn.style.display = "block";
+    } else {
+        showName.textContent = "";
+        loginBtn.style.display = "flex";
+    }
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HG Bites Admin - Quản lý sản phẩm</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body { margin:0; font-family:'Inter',sans-serif; background:#f4f6f8; display:flex; }
+/* Sidebar */
+.sidebar { width:230px; background:#0D3B66; height:100vh; padding-top:20px; color:#fff; position:fixed; }
+.sidebar h2{text-align:center;margin-bottom:30px;}
+.sidebar a{ display:flex; align-items:center; gap:10px; padding:14px 20px; color:#fff; text-decoration:none; font-size:16px; }
+.sidebar a:hover{background:#F4D35E;color:#111;}
+.sidebar a i{width:22px;text-align:center;font-size:18px;}
+
+/* Content */
+.content{ margin-left:230px; padding:20px; width:calc(100% - 230px); }
+
+/* Table + Modal */
+table{ width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left;}
+th{background:#0D3B66;color:#fff;}
+tr:hover{background:#F4D35E;color:#111;}
+button{padding:7px 14px;border:none;border-radius:6px;cursor:pointer;font-weight:600;}
+.add-btn{background:#06D6A0;color:#fff;margin-bottom:12px;}
+.edit-btn{background:#FFD166;color:#111;}
+.delete-btn{background:#EF476F;color:#fff;}
+.modal{ display:none; position:fixed; top:0;left:0;width:100%;height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:100; }
+.modal-content{ background:#fff; padding:20px; border-radius:12px; min-width:300px; }
+.modal-content input, .modal-content select{ width:100%; padding:8px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px; }
+.modal-content button{margin-right:6px;}
+img.product-img{ width:60px; height:60px; object-fit:cover; border-radius:6px; }
+</style>
+</head>
+
+<body>
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2>HG Admin</h2>
+  <a href="admin.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
+  <a href="sanpham.html" style="background:#F4D35E;color:#111;"><i class="fa-solid fa-burger"></i> Sản phẩm</a>
+  <a href="danhmuc.html"><i class="fa-solid fa-list"></i> Danh mục</a>
+  <a href="#"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+  <a href="#"><i class="fa-solid fa-gear"></i> Cài đặt</a>
+</div>
+
+<!-- Content -->
+<div class="content">
+<h1>Quản lý sản phẩm</h1>
+<button class="add-btn" onclick="openModal('add')">Thêm sản phẩm</button>
+<input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm..." style="margin-bottom:12px; padding:8px; width:100%; border-radius:6px; border:1px solid #ccc;">
+
+<table>
+  <thead>
+<tr>
+  <th>ID</th>
+  <th>Tên sản phẩm</th>
+  <th>Ảnh</th>
+  <th>Giá</th>
+  <th>Danh mục</th>
+  <th>Số lượng</th> <!-- thêm cột mới -->
+  <th>Hành động</th>
+</tr>
+</thead>
+
+  <tbody id="productTableBody"></tbody>
+</table>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Thêm sản phẩm</h3>
+    <input type="hidden" id="productId">
+    <input type="text" id="productName" placeholder="Tên sản phẩm">
+    <input type="number" id="productPrice" placeholder="Giá">
+    <input type="file" id="productImage">
+    <select id="productCategory"></select>
+    <input type="number" id="productQuantity" placeholder="Số lượng"> <!-- thêm input số lượng -->
+
+    <button id="saveBtn">Lưu</button>
+    <button onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+</div>
+
+<script>
+let PRODUCTS=[], CATEGORIES=[];
+const tableBody = document.getElementById('productTableBody');
+const modal = document.getElementById('modal');
+const productIdInput = document.getElementById('productId');
+const productNameInput = document.getElementById('productName');
+const productPriceInput = document.getElementById('productPrice');
+const productCategorySelect = document.getElementById('productCategory');
+const productImageInput = document.getElementById('productImage');
+const saveBtn = document.getElementById('saveBtn');
+
+// Load dữ liệu
+async function loadData(){
+  const res = await fetch('sanpham.php');
+  const data = await res.json();
+  if(data.success){
+    PRODUCTS = data.products;
+    CATEGORIES = data.categories;
+    renderCategories();
+    renderTable(PRODUCTS);
+  }
+}
+
+function renderCategories(){
+  productCategorySelect.innerHTML='';
+  CATEGORIES.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c.name;
+    opt.textContent = c.name;
+    productCategorySelect.appendChild(opt);
+  });
+}
+
+function renderTable(list){
+  tableBody.innerHTML='';
+  list.forEach(p=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML=`
+      <td>${p.id}</td>
+      <td>${p.name}</td>
+      <td>${p.image ? `<img src="${p.image}" class="product-img" alt="${p.name}">` : 'Chưa có ảnh'}</td>
+      <td>${p.price}</td>
+      <td>${p.category}</td>
+      <td>${p.quantity ?? 0}</td> <!-- cột số lượng -->
+      <td>
+        <button class="edit-btn" onclick="openModal('edit',${p.id})">Sửa</button>
+        <button class="delete-btn" onclick="deleteProduct(${p.id})">Xóa</button>
+      </td>
+    `;
+    tableBody.appendChild(tr);
+  });
+}
+
+
+// Tìm kiếma
+document.getElementById('searchInput').addEventListener('input', e=>{
+  const q = e.target.value.toLowerCase();
+  renderTable(PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)));
+});
+
+// Modal
+function openModal(type,id=null){
+  modal.style.display='flex';
+  productImageInput.value = '';
+  if(type==='add'){
+    document.getElementById('modalTitle').textContent='Thêm sản phẩm';
+    productIdInput.value='';
+    productNameInput.value='';
+    productPriceInput.value='';
+    productCategorySelect.selectedIndex=0;
+    document.getElementById('productQuantity').value = p.quantity ?? 0;
+
+  } else {
+    document.getElementById('modalTitle').textContent='Sửa sản phẩm';
+    const p = PRODUCTS.find(p=>Number(p.id)===Number(id));
+    productIdInput.value=p.id;
+    productNameInput.value=p.name;
+    productPriceInput.value=p.price;
+    productCategorySelect.value=p.category;
+     document.getElementById('productQuantity').value = p.quantity ?? 0; // gán số lượng
+  }
+}
+
+function closeModal(){ modal.style.display='none'; }
+
+// Lưu (chỉ ví dụ, bạn cần tạo thêm PHP `themsuasanpham.php` xử lý upload)
+saveBtn.onclick = async () => {
+  const fd = new FormData();
+  fd.append('id', productIdInput.value);
+  fd.append('name', productNameInput.value);
+  fd.append('price', productPriceInput.value);
+  fd.append('category', productCategorySelect.value);
+  fd.append('quantity', document.getElementById('productQuantity').value); // gửi số lượng
+  if (productImageInput.files[0]) fd.append('image', productImageInput.files[0]);
+
+  const res = await fetch('themsuasanpham.php', { method: 'POST', body: fd });
+  const data = await res.json();
+  if (data.success) { 
+    closeModal(); 
+    loadData(); 
+  } else {
+    alert('Lỗi: ' + data.message);
+  }
+};
+
+// Xóa (cần PHP `xoasanpham.php`)
+async function deleteProduct(id){
+  if(!confirm('Xóa sản phẩm?')) return;
+  const res = await fetch('xoasanpham.php?id='+id);
+  const data = await res.json();
+  if(data.success) loadData();
+}
+
+
+
+loadData();
+</script>
+</body>
+</html>

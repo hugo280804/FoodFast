@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HG Bites Admin - Danh mục</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f4f6f8;
+    display: flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 230px;
+    background: #0D3B66;
+    height: 100vh;
+    padding-top: 20px;
+    color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+  .sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.2s;
+  }
+  .sidebar a:hover {
+    background: #F4D35E;
+    color: #111;
+  }
+
+  /* CONTENT */
+  .content {
+    margin-left: 230px;
+    padding: 20px;
+    width: calc(100% - 230px);
+  }
+
+  h1 { margin-top: 0; }
+
+  /* SEARCH */
+  #searchInput {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  th {
+    background: #0D3B66;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+  }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+  }
+
+  tr:hover td {
+    background: #F4D35E;
+    color: #111;
+  }
+
+  /* BUTTONS */
+  button {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .add-btn {
+    background: #06D6A0;
+    color: #fff;
+    margin-bottom: 15px;
+  }
+  .edit-btn {
+    background: #FFD166;
+  }
+  .delete-btn {
+    background: #EF476F;
+    color: #fff;
+  }
+
+  tr:hover .edit-btn,
+  tr:hover .delete-btn {
+    filter: brightness(0.9);
+    color: #000;
+  }
+
+  /* MODAL */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 350px;
+    animation: fadeIn 0.2s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-content input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  .modal-content button {
+    margin-right: 6px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="sidebar">
+  <h2>HG Admin</h2>
+  <a href="admin.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
+  <a href="sanpham.html"><i class="fa-solid fa-burger"></i> Sản phẩm</a>
+  <a href="danhmuc.html" style="background:#F4D35E; color:#111;">
+      <i class="fa-solid fa-list"></i> Danh mục
+  </a>
+  <a href="donhang.html"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+  <a href="#"><i class="fa-solid fa-gear"></i> Cài đặt</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+<h1>Quản lý danh mục</h1>
+<button class="add-btn" onclick="openModal('add')">Thêm danh mục</button>
+
+<input type="text" id="searchInput" placeholder="Tìm danh mục...">
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tên danh mục</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody id="dmTable"></tbody>
+</table>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Thêm danh mục</h3>
+
+    <input type="hidden" id="dmId">
+    <input type="text" id="dmName" placeholder="Tên danh mục">
+
+    <button id="saveBtn" class="add-btn">Lưu</button>
+    <button onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<script>
+let CATEGORIES = [];
+const modal = document.getElementById("modal");
+const dmTable = document.getElementById("dmTable");
+
+/* LOAD DATA */
+async function loadData(){
+  try {
+    const res = await fetch("danhmuc.php");
+    const data = await res.json();
+    if(data.success){
+      CATEGORIES = data.categories;
+      renderTable(CATEGORIES);
+    }
+  } catch (e) {
+    console.error("Load lỗi:", e);
+  }
+}
+
+/* RENDER TABLE */
+function renderTable(list){
+  dmTable.innerHTML = list.map(c => `
+    <tr>
+      <td>${c.id}</td>
+      <td>${c.name}</td>
+      <td>
+        <button class="edit-btn" onclick="openModal('edit',${c.id})">Sửa</button>
+        <button class="delete-btn" onclick="deleteDM(${c.id})">Xóa</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+/* SEARCH */
+document.getElementById("searchInput").addEventListener("input", e=>{
+  const q = e.target.value.toLowerCase();
+  renderTable(CATEGORIES.filter(c => c.name.toLowerCase().includes(q)));
+});
+
+/* OPEN MODAL */
+function openModal(type, id=null){
+  modal.style.display = "flex";
+
+  if(type === "add"){
+    document.getElementById("modalTitle").textContent = "Thêm danh mục";
+    document.getElementById("dmId").value = "";
+    document.getElementById("dmName").value = "";
+  } else {
+    document.getElementById("modalTitle").textContent = "Sửa danh mục";
+    const d = CATEGORIES.find(c => c.id == id);
+    if(d){
+      document.getElementById("dmId").value = d.id;
+      document.getElementById("dmName").value = d.name;
+    }
+  }
+}
+
+/* CLOSE MODAL */
+function closeModal(){
+  modal.style.display = "none";
+}
+
+/* SAVE */
+document.getElementById("saveBtn").onclick = async ()=>{
+  const fd = new FormData();
+  fd.append("id", document.getElementById("dmId").value);
+  fd.append("name", document.getElementById("dmName").value);
+
+  const res = await fetch("themsuadanhmuc.php", { method:"POST", body:fd });
+  const data = await res.json();
+
+  if(data.success){
+    closeModal();
+    loadData();
+  }
+};
+
+/* DELETE */
+async function deleteDM(id){
+  if(!confirm("Xóa danh mục này?")) return;
+
+  const res = await fetch("xoadanhmuc.php?id=" + id);
+  const data = await res.json();
+
+  if(data.success){
+    loadData();
+  }
+}
+
+loadData();
+</script>
+
+
+</div>
+</body>
+</html>

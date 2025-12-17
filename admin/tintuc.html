@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HG Bites Admin - Tin tức</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f4f6f8;
+    display: flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 230px;
+    background: #0D3B66;
+    height: 100vh;
+    padding-top: 20px;
+    color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+  .sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.2s;
+  }
+  .sidebar a:hover {
+    background: #F4D35E;
+    color: #111;
+  }
+  .sidebar a.active {
+    background: #F4D35E;
+    color: #111;
+  }
+
+  /* CONTENT */
+  .content {
+    margin-left: 230px;
+    padding: 20px;
+    width: calc(100% - 230px);
+  }
+
+  h1 { margin-top: 0; }
+
+  /* SEARCH */
+  #searchInput {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  th {
+    background: #0D3B66;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+  }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+  }
+  tr:hover td {
+    background: #F4D35E;
+    color: #111;
+  }
+
+  /* BUTTONS */
+  button {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .add-btn { background: #06D6A0; color: #fff; margin-bottom: 15px; }
+  .edit-btn { background: #FFD166; }
+  .delete-btn { background: #EF476F; color: #fff; }
+  tr:hover .edit-btn, tr:hover .delete-btn { filter: brightness(0.9); color: #000; }
+
+  /* MODAL */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+  .modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 400px;
+    animation: fadeIn 0.2s;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal-content input, .modal-content textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  .modal-content button { margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<!-- MENU -->
+<div class="sidebar">
+  <h2>HG Admin</h2>
+  <a href="admin.html"><i class="fa-solid fa-house"></i> Trang chủ</a>
+  <a href="sanpham.html"><i class="fa-solid fa-burger"></i> Sản phẩm</a>
+  <a href="danhmuc.html"><i class="fa-solid fa-list"></i> Danh mục</a>
+  <a href="tintuc.html" class="active"><i class="fa-solid fa-newspaper"></i> Tin tức</a>
+  <a href="donhang.html"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+  <a href="#"><i class="fa-solid fa-gear"></i> Cài đặt</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+<h1>Quản lý tin tức</h1>
+<button class="add-btn" onclick="openModal('add')">Thêm tin tức</button>
+
+<input type="text" id="searchInput" placeholder="Tìm tin tức...">
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tiêu đề</th>
+      <th>Ngày đăng</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody id="newsTable"></tbody>
+</table>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Thêm tin tức</h3>
+
+    <input type="hidden" id="newsId">
+    <input type="text" id="newsTitle" placeholder="Tiêu đề">
+    <textarea id="newsContent" placeholder="Nội dung" rows="5"></textarea>
+
+    <button id="saveBtn" class="add-btn">Lưu</button>
+    <button onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<script>
+let NEWS = [];
+const modal = document.getElementById("modal");
+const newsTable = document.getElementById("newsTable");
+
+/* LOAD DATA */
+async function loadData(){
+  try {
+    const res = await fetch("tintuc.php");
+    const data = await res.json();
+    if(data.success){
+      NEWS = data.news;
+      renderTable(NEWS);
+    }
+  } catch (e) {
+    console.error("Load lỗi:", e);
+  }
+}
+
+/* RENDER TABLE */
+function renderTable(list){
+  newsTable.innerHTML = list.map(n => `
+    <tr>
+      <td>${n.id}</td>
+      <td>${n.title}</td>
+      <td>${n.date_post}</td>
+      <td>
+        <button class="edit-btn" onclick="openModal('edit',${n.id})">Sửa</button>
+        <button class="delete-btn" onclick="deleteNews(${n.id})">Xóa</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+/* SEARCH */
+document.getElementById("searchInput").addEventListener("input", e=>{
+  const q = e.target.value.toLowerCase();
+  renderTable(NEWS.filter(n => n.title.toLowerCase().includes(q)));
+});
+
+/* OPEN MODAL */
+function openModal(type, id=null){
+  modal.style.display = "flex";
+
+  if(type === "add"){
+    document.getElementById("modalTitle").textContent = "Thêm tin tức";
+    document.getElementById("newsId").value = "";
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsContent").value = "";
+  } else {
+    document.getElementById("modalTitle").textContent = "Sửa tin tức";
+    const n = NEWS.find(c => c.id == id);
+    if(n){
+      document.getElementById("newsId").value = n.id;
+      document.getElementById("newsTitle").value = n.title;
+      document.getElementById("newsContent").value = n.content;
+    }
+  }
+}
+
+/* CLOSE MODAL */
+function closeModal(){
+  modal.style.display = "none";
+}
+
+/* SAVE */
+document.getElementById("saveBtn").onclick = async ()=>{
+  const fd = new FormData();
+  fd.append("id", document.getElementById("newsId").value);
+  fd.append("title", document.getElementById("newsTitle").value);
+  fd.append("content", document.getElementById("newsContent").value);
+
+  const res = await fetch("themtintuc.php", { method:"POST", body:fd });
+  const data = await res.json();
+
+  if(data.success){
+    closeModal();
+    loadData();
+  }
+};
+
+/* DELETE */
+async function deleteNews(id){
+  if(!confirm("Xóa tin tức này?")) return;
+
+  const res = await fetch("xoatintuc.php?id=" + id);
+  const data = await res.json();
+
+  if(data.success){
+    loadData();
+  }
+}
+
+loadData();
+</script>
+
+</div>
+</body>
+</html>
